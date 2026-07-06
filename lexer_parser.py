@@ -993,7 +993,7 @@ class SmartHomeGUI:
     # ---------- ACCIONES ----------
     def abrir_archivo(self):
         path = filedialog.askopenfilename(
-            filetypes=[("Smart Home files", "*.smart"), ("Todos los archivos", "*.*")]
+            filetypes=[("Smart Home files", "*.smart"), ("JSON files", "*.json"), ("Todos los archivos", "*.*")]
         )
         if path:
             self.selected_file_path = path
