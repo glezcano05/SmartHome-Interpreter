@@ -6,6 +6,12 @@ import webbrowser
 import tkinter as tk
 from tkinter import ttk, filedialog, scrolledtext
 
+# Proteccion para PyInstaller --windowed (stdout/stderr son None sin consola)
+if sys.stdout is None:
+    sys.stdout = open(os.devnull, 'w')
+if sys.stderr is None:
+    sys.stderr = open(os.devnull, 'w')
+
 # ============================================================
 # AMBIENTE
 # ============================================================
@@ -478,7 +484,7 @@ def p_error(p):
     errores_msj.append(mensaje)
     print(mensaje)
 
-parser = yacc.yacc()
+parser = yacc.yacc(debug=False, write_tables=False)
 
 # ============================================================
 # FUNCIONES AUXILIARES
