@@ -52,6 +52,26 @@ VALIDACIONES_DISPOSITIVOS = {
     'alarma': ['estado', 'activada']
 }
 
+TIPOS_ATRIBUTO = {
+    'estado':        ['ON', 'OFF', 'TRUE', 'FALSE'],
+    'brillo':        ['PORCENTAJE', 'INTEGER'],
+    'color':         ['COLOR'],
+    'modo':          ['FRIO', 'CALOR', 'VENT'],
+    'temp_objetivo': ['TEMPERATURA'],
+    'temp_actual':   ['TEMPERATURA'],
+    'temp_obj':      ['TEMPERATURA'],
+    'temp_act':      ['TEMPERATURA'],
+    'posicion':      ['PORCENTAJE', 'INTEGER'],
+    'hora':          ['HORA'],
+    'fecha':         ['FECHA'],
+    'volumen':       ['PORCENTAJE', 'INTEGER'],
+    'mute':          ['ON', 'OFF', 'TRUE', 'FALSE'],
+    'mensaje':       ['STRING'],
+    'email_notif':   ['EMAIL'],
+    'email':         ['EMAIL'],
+    'activada':      ['ON', 'OFF', 'TRUE', 'FALSE'],
+}
+
 t_ignore = ' \t'
 
 # ============================================================
@@ -301,13 +321,24 @@ def p_asignacion(p):
             base_actuador = base
             break
             
+    # Validar TIPOS de valor para el atributo
+    token_tipo = p[3].get('token_tipo', '')
+    if atributo_str in TIPOS_ATRIBUTO:
+        tipos_validos = TIPOS_ATRIBUTO[atributo_str]
+        if token_tipo and token_tipo not in tipos_validos:
+            global errores
+            errores += 1
+            tipos_str = ', '.join(tipos_validos)
+            mensaje = f"Error semantico: El atributo '{destino['atributo']}' no acepta valores de tipo {token_tipo}. Tipos validos: {tipos_str} (linea {p.lineno(1)})"
+            errores_msj.append(mensaje)
+            print(mensaje)
+
     # Validar RANGOS numéricos especiales (Ej: aire.temp_obj de 16 a 30)
     if base_actuador == 'aire' and atributo_str in ['temp_obj', 'temp_objetivo']:
         val_str = str(p[3]['valor']).lower().replace('°c', '')
         try:
             val_num = float(val_str)
             if not (16 <= val_num <= 30):
-                global errores
                 errores += 1
                 mensaje = f"Error semantico: El valor {p[3]['valor']} excede el rango permitido (16 a 30) para {destino['dispositivo']}.{destino['atributo']} (linea {p.lineno(1)})"
                 errores_msj.append(mensaje)
@@ -435,7 +466,7 @@ def p_valor_literal(p):
                      | COLOR
                      | EMAIL
                      | TIEMPO'''
-    p[0] = {'tipo': 'literal', 'valor': p[1]}
+    p[0] = {'tipo': 'literal', 'valor': p[1], 'token_tipo': p.slice[1].type}
 
 def p_error(p):
     global errores
