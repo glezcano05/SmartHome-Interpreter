@@ -1,0 +1,42 @@
+Reglas Gramaticales - Smart Home Language
+==========================================
+
+Regla 1:  Sigma -> <PROGRAMA>
+
+Regla 2:  <PROGRAMA> -> <INSTRUCCIONES>
+
+Regla 3:  <INSTRUCCIONES> -> <INSTRUCCION> | <INSTRUCCIONES> <INSTRUCCION>
+
+Regla 4:  <INSTRUCCION> -> <BLOQUE_WHEN> | <BLOQUE_EVERY> | <CONDICIONAL> | <ASIGNACION>
+
+Regla 5:  <BLOQUE_WHEN> -> WHEN<CONDICION> DO <ACCIONES> END
+
+Regla 6:  <BLOQUE_EVERY> -> EVERY tiempo DO <ACCIONES> END
+
+Regla 7:  <ACCIONES> -> <ACCION> | <ACCIONES> <ACCION>
+
+Regla 8:  <ACCION> -> <ASIGNACION> | <CONDICIONAL>
+
+Regla 9:  <CONDICIONAL> -> IF <CONDICION> THEN <ACCIONES> END
+                          | IF <CONDICION> THEN <ACCIONES> ELSE <ACCIONES> END
+
+Regla 10: <ASIGNACION> -> <DISPOSITIVO_ATTR> asignacion <VALOR_LITERAL>
+
+Regla 11: <DISPOSITIVO_ATTR> -> actuador punto atributo
+
+Regla 12: <CONDICION> -> <EXPRESION_COMP>
+                        | <CONDICION> AND <CONDICION>
+                        | <CONDICION> OR <CONDICION>
+                        | NOT <CONDICION>
+
+Regla 13: <EXPRESION_COMP> -> <VALOR_SENSOR> <OP_COMP> <VALOR_LITERAL>
+
+Regla 14: <VALOR_SENSOR> -> <SENSOR> | <DISPOSITIVO_ATTR>
+
+Regla 14b: <SENSOR> -> sensor_temp | sensor_humedad | sensor_luz | sensor_movimiento | sensor_humo
+
+Regla 15: <OP_COMP> -> == | != | > | < | >= | <=
+
+Regla 16: <VALOR_LITERAL> -> temperatura | porcentaje | iluminancia | hora | fecha
+                            | true | false | on | off | string | integer | float
+                            | frio | calor | vent | color | email | tiempo

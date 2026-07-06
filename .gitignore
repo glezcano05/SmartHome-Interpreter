@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# PLY generated files
+parser.out
+parsetab.py
+
+# Build artifacts
+build/
+dist/
+*.spec
+*.exe
+
+# Temp files
+_temp_gui.smart
+*.html
+
+# OS
+.DS_Store
+Thumbs.db
